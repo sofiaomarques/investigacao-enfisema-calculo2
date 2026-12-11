@@ -7,6 +7,8 @@ com o contorno feito por especialistas e usar esse volume para investigar o
 
 Aplicação web em **TypeScript** (no lugar do Streamlit do plano original).
 
+**Versão online:** https://volume-pulmonar-calculo.vercel.app
+
 ## Dataset — LCTSC (TCIA)
 
 [Lung CT Segmentation Challenge 2017](https://www.cancerimagingarchive.net/collection/lctsc/):

@@ -67,7 +67,9 @@ Limitação visível: a traqueia entra na máscara (está ligada aos pulmões em
 
 ## Rodar o app
 
-Precisa de Node 20+:
+**App publicado:** https://volume-pulmonar-calculo.vercel.app
+
+Para rodar na sua máquina, precisa de Node 20+:
 
 ```bash
 cd app
@@ -75,7 +77,7 @@ npm install
 npm run dev
 ```
 
-Abre em http://localhost:5173. Tudo roda no navegador: o DICOM é lido e o pipeline
+Tudo roda no navegador: o DICOM é lido e o pipeline
 inteiro é calculado num Web Worker (~2 s por exame).
 
 Telas (o foco é investigar o enfisema em 3D; cada etapa mostra onde o Cálculo II entra):

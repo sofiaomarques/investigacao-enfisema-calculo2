@@ -1,8 +1,9 @@
-# Dentro do pulmão: enfisema por TC — Cálculo II
+# Investigação em enfisema — Cálculo II
 
-Segmentar o pulmão numa tomografia e estimar o volume **só com Cálculo II**
-(derivadas parciais, gradiente, otimização, Lagrange e integral), comparando
-com o contorno feito por especialistas.
+Segmentar o pulmão numa tomografia, estimar o volume **só com Cálculo II**
+(derivadas parciais, gradiente, otimização, Lagrange e integral), comparar
+com o contorno feito por especialistas e usar esse volume para investigar o
+**enfisema** (bolsões de ar, %LAA) em 3D.
 
 Aplicação web em **TypeScript** (no lugar do Streamlit do plano original).
 
@@ -91,21 +92,29 @@ Telas (o foco é investigar o enfisema em 3D; cada etapa mostra onde o Cálculo 
 ## Estrutura
 
 ```
-projeto-calculo/
+investigacao-enfisema-calculo2/
 ├── data/                       # exames DICOM + index.json
-├── scripts/baixar_dados.sh     # download dos 3 pacientes
+├── scripts/
+│   ├── baixar_dados.sh         # download dos 3 pacientes
+│   └── pulmao_malha.ts         # gera app/public/pulmao.bin (malha 3D do pulmão da página inicial)
 └── app/                        # aplicação web (Vite + React + TypeScript)
     ├── vite.config.ts          # serve ../data em /data no modo dev e gera data/index.json
+    ├── public/                 # pulmao.bin (malha 3D) e favicon
     └── src/
         ├── lib/
         │   ├── dicom.ts        # Etapa 1: DICOM → f(x, y) em HU; RTSTRUCT → contornos
         │   ├── pipeline.ts     # Etapas 2–5: gradiente, c*, máscara, Lagrange, volume
+        │   ├── emphysema.ts    # vias aéreas, %LAA e bolsões de enfisema
+        │   ├── volume3d.ts     # volume 3D e integral tripla dos bolsões
+        │   ├── render3d.ts     # desenho do pulmão em 3D
+        │   ├── flight.ts       # curva r(t) da câmera no voo pelos bolsões
+        │   ├── data.ts         # carga dos exames
         │   ├── types.ts        # contrato entre o Worker e a interface
-        │   ├── slice.ts        # fatia real da página inicial (public/fatia.bin, gerada por scripts/fatia_exemplo.mjs)
         │   └── ui.ts           # etapas, formatação, animações
         ├── worker.ts           # roda o pipeline fora da thread da interface
-        ├── components/         # Intro, IntroFigures, RotatingWord (página inicial); Viewer, Stack3D,
-        │                       # ProfileChart, ThresholdChart, CalcCard (as contas), VolumeCard, Tex
+        ├── components/         # Intro, Trail, RotatingWord, HeroLung3D (página inicial); Lung3D, Emphysema,
+        │                       # SlicePanel (explorar em 3D); Viewer, Stack3D, ProfileChart, ThresholdChart,
+        │                       # CalcCard (as contas), VolumeCard, Tex
         └── App.tsx
 ```
 

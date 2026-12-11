@@ -92,7 +92,7 @@ Telas (o foco é investigar o enfisema em 3D; cada etapa mostra onde o Cálculo 
 ## Estrutura
 
 ```
-investigacao-enfisema/
+investigacao-enfisema-calculo2/
 ├── data/                       # exames DICOM + index.json
 ├── scripts/
 │   ├── baixar_dados.sh         # download dos 3 pacientes
